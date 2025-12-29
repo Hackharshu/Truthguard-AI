@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TRUTHGUARD AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-bg: #030303;
+        --color-grid: rgba(34, 197, 94, 0.15);
+      }
+      body {
+        background-color: var(--color-bg);
+        color: #e0e0e0;
+        font-family: 'Share Tech Mono', monospace;
+        overflow-x: hidden;
+      }
+      .font-cyber { font-family: 'Share Tech Mono', monospace; }
+      .font-code { font-family: 'JetBrains Mono', monospace; }
+
+      /* --- 3D Grid Animation --- */
+      .cyber-perspective {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        perspective: 1000px;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .cyber-grid {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background-image: 
+          linear-gradient(transparent 95%, var(--color-grid) 95%),
+          linear-gradient(90deg, transparent 95%, var(--color-grid) 95%);
+        background-size: 60px 60px;
+        transform: rotateX(60deg);
+        animation: grid-move 20s linear infinite;
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,1) 100%);
+      }
+      @keyframes grid-move {
+        0% { transform: rotateX(60deg) translateY(0); }
+        100% { transform: rotateX(60deg) translateY(60px); }
+      }
+
+      /* --- CRT Scanline --- */
+      .scanline {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+        background-size: 100% 4px;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.3;
+      }
+
+      /* --- Glitch Effects --- */
+      .glitch-text {
+        position: relative;
+      }
+      .glitch-text::before,
+      .glitch-text::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .glitch-text::before {
+        left: 2px;
+        text-shadow: -1px 0 #ff00c1;
+        clip: rect(44px, 450px, 56px, 0);
+        animation: glitch-anim 5s infinite linear alternate-reverse;
+      }
+      .glitch-text::after {
+        left: -2px;
+        text-shadow: -1px 0 #00fff9;
+        clip: rect(44px, 450px, 56px, 0);
+        animation: glitch-anim2 5s infinite linear alternate-reverse;
+      }
+      @keyframes glitch-anim {
+        0% { clip: rect(12px, 9999px, 81px, 0); }
+        5% { clip: rect(72px, 9999px, 19px, 0); }
+        10% { clip: rect(6px, 9999px, 2px, 0); }
+        15% { clip: rect(90px, 9999px, 46px, 0); }
+        20% { clip: rect(3px, 9999px, 78px, 0); }
+        100% { clip: rect(54px, 9999px, 12px, 0); }
+      }
+      @keyframes glitch-anim2 {
+        0% { clip: rect(65px, 9999px, 100px, 0); }
+        5% { clip: rect(2px, 9999px, 2px, 0); }
+        10% { clip: rect(89px, 9999px, 56px, 0); }
+        15% { clip: rect(23px, 9999px, 12px, 0); }
+        20% { clip: rect(56px, 9999px, 34px, 0); }
+        100% { clip: rect(12px, 9999px, 67px, 0); }
+      }
+
+      /* --- Scrollbar --- */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0a0a0a; }
+      ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 0px; }
+      
+      .glow-green { box-shadow: 0 0 15px rgba(34, 197, 94, 0.4); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="cyber-perspective"><div class="cyber-grid"></div></div>
+    <div class="scanline"></div>
+  </body>
+</html>
